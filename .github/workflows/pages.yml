@@ -15,19 +15,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v6
 
-      - uses: actions/configure-pages@v5
-        id: pages
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
-      - name: Generate site-specific SEO files
+      - name: Generate website and SEO files
         run: |
           mkdir -p _site
           cp index.html favicon.svg _site/
@@ -35,9 +33,23 @@ jobs:
           cp -r guides _site/
           python3 source/configure_seo.py 'https://jrbensurto.github.io/techbasics/' --root _site
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
-      - uses: actions/deploy-pages@v4
-        id: deploymentS
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Allow artifact synchronization
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+        id: deployment
