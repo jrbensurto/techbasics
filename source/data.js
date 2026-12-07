@@ -1,0 +1,378 @@
+const PARTS = [
+  [
+    "CPU (processor)",
+    "Processing",
+    "cpu",
+    "Runs instructions and calculations; the general-purpose brain of the PC.",
+    "Socket, generation, cooling and actual benchmarks."
+  ],
+  [
+    "Motherboard",
+    "Internal parts",
+    "board",
+    "Connects all internal parts and lets them communicate.",
+    "CPU socket, chipset, RAM type, case size and ports."
+  ],
+  [
+    "RAM (memory)",
+    "Memory & storage",
+    "ram",
+    "Holds working data temporarily while apps are open.",
+    "Capacity, DDR generation and supported speed."
+  ],
+  [
+    "SATA SSD",
+    "Memory & storage",
+    "ssd",
+    "Stores files permanently using flash memory; usually much quicker than a hard drive.",
+    "2.5-inch mounting and SATA connection."
+  ],
+  [
+    "Hard disk drive (HDD)",
+    "Memory & storage",
+    "hdd",
+    "Stores files on spinning magnetic disks; useful for large archives.",
+    "Capacity, noise and backups."
+  ],
+  [
+    "Graphics card (GPU)",
+    "Processing",
+    "gpu",
+    "Renders graphics, games and some video or AI workloads.",
+    "VRAM, case clearance, power and performance."
+  ],
+  [
+    "Power supply (PSU)",
+    "Internal parts",
+    "psu",
+    "Converts wall electricity into power the computer can use.",
+    "Quality, wattage, connectors and protections. Never open it."
+  ],
+  [
+    "Keyboard",
+    "Input peripherals",
+    "keyboard",
+    "Lets you type text and shortcuts.",
+    "Layout, connection and comfort."
+  ],
+  [
+    "Mouse",
+    "Input peripherals",
+    "mouse",
+    "Moves the pointer and selects objects.",
+    "Comfort, sensor and wired or wireless connection."
+  ],
+  [
+    "Monitor",
+    "Output peripherals",
+    "monitor",
+    "Displays the computer’s visual output.",
+    "Resolution, refresh rate, panel and video ports."
+  ],
+  [
+    "NVMe M.2 SSD",
+    "Memory & storage",
+    "nvme",
+    "A compact drive that uses PCIe to transfer data quickly.",
+    "M.2 slot support, key and length; not every M.2 slot supports NVMe."
+  ],
+  [
+    "CPU air cooler",
+    "Internal parts",
+    "aircooler",
+    "A heatsink and fan carry heat away from the processor.",
+    "Socket mount, height and cooling capacity."
+  ],
+  [
+    "Liquid AIO cooler",
+    "Internal parts",
+    "aio",
+    "Moves CPU heat to a radiator using a sealed liquid loop.",
+    "Radiator mounting, socket and case space."
+  ],
+  [
+    "Case fan",
+    "Internal parts",
+    "fan",
+    "Moves cool air in and warm air out of the case.",
+    "Fan size, airflow direction and header type."
+  ],
+  [
+    "PC case",
+    "Internal parts",
+    "case",
+    "Protects components and provides mounting points and airflow.",
+    "Motherboard size, GPU clearance and ventilation."
+  ],
+  [
+    "Thermal paste",
+    "Internal parts",
+    "paste",
+    "Fills tiny gaps between a chip and its cooler to transfer heat.",
+    "Use a suitable paste and follow cooler instructions."
+  ],
+  [
+    "CMOS battery",
+    "Internal parts",
+    "battery",
+    "Helps retain the real-time clock and some firmware settings when power is disconnected.",
+    "Check motherboard instructions and battery type."
+  ],
+  [
+    "Wi-Fi / Bluetooth card",
+    "Networking",
+    "wifi",
+    "Connects the PC wirelessly to networks and accessories.",
+    "Supported wireless standard, antennas and slot."
+  ],
+  [
+    "Ethernet adapter",
+    "Networking",
+    "ethernet",
+    "Connects the PC to a wired network.",
+    "Port speed, cable and driver compatibility."
+  ],
+  [
+    "Router",
+    "Networking",
+    "router",
+    "Connects devices on a local network and routes traffic to the internet.",
+    "Coverage, Ethernet ports and security updates."
+  ],
+  [
+    "Modem / ONT",
+    "Networking",
+    "modem",
+    "Connects a home network to the internet provider’s access line.",
+    "Provider compatibility and service type."
+  ],
+  [
+    "Webcam",
+    "Input peripherals",
+    "webcam",
+    "Captures video for calls, classes and recordings.",
+    "Resolution, microphone and privacy cover."
+  ],
+  [
+    "Microphone",
+    "Input peripherals",
+    "mic",
+    "Captures your voice or other sounds.",
+    "USB or analog connection and room noise."
+  ],
+  [
+    "Scanner",
+    "Input peripherals",
+    "scanner",
+    "Digitizes paper documents and photos.",
+    "Resolution and document size."
+  ],
+  [
+    "Game controller",
+    "Input peripherals",
+    "controller",
+    "Provides buttons and sticks for games.",
+    "Platform and game compatibility."
+  ],
+  [
+    "Drawing tablet",
+    "Input peripherals",
+    "tablet",
+    "Lets you draw or write digitally using a stylus.",
+    "Pressure sensitivity, size and software support."
+  ],
+  [
+    "Touchscreen",
+    "Input & output",
+    "touchscreen",
+    "Displays images and accepts touch gestures.",
+    "Touch support, resolution and connection."
+  ],
+  [
+    "Printer",
+    "Output peripherals",
+    "printer",
+    "Produces physical copies of documents or images.",
+    "Ink or toner costs, paper size and duplex support."
+  ],
+  [
+    "Speakers",
+    "Output peripherals",
+    "speaker",
+    "Play audio for music, games and videos.",
+    "Connection, volume and desk space."
+  ],
+  [
+    "Headphones",
+    "Output peripherals",
+    "headphones",
+    "Play sound privately through earcups or earbuds.",
+    "Comfort, connection and sound isolation."
+  ],
+  [
+    "Headset",
+    "Input & output",
+    "headset",
+    "Combines headphones and a microphone.",
+    "Mic quality, fit and connector."
+  ],
+  [
+    "Projector",
+    "Output peripherals",
+    "projector",
+    "Projects the screen onto a wall or projection surface.",
+    "Brightness, resolution and throw distance."
+  ],
+  [
+    "USB flash drive",
+    "Memory & storage",
+    "usb",
+    "Portable flash storage for transferring files.",
+    "Capacity, connector and transfer speed."
+  ],
+  [
+    "External drive",
+    "Memory & storage",
+    "external",
+    "Portable SSD or HDD for additional storage and backups.",
+    "Capacity, speed and cable."
+  ],
+  [
+    "Memory card reader",
+    "Accessories",
+    "reader",
+    "Reads compatible SD or other memory cards.",
+    "Card formats and USB connection."
+  ],
+  [
+    "USB hub / dock",
+    "Accessories",
+    "hub",
+    "Adds USB ports and sometimes displays, charging or networking.",
+    "Power delivery, bandwidth and host port capabilities."
+  ],
+  [
+    "UPS (battery backup)",
+    "Accessories",
+    "ups",
+    "Provides temporary backup power during outages so you can save work.",
+    "Watt rating, runtime and battery condition."
+  ],
+  [
+    "Surge protector",
+    "Accessories",
+    "strip",
+    "Helps protect connected equipment from some voltage surges.",
+    "Safety certification, grounding and rated protection."
+  ],
+  [
+    "Capture card",
+    "Accessories",
+    "capture",
+    "Captures video from another device for recording or streaming.",
+    "Input resolution, frame rate and software support."
+  ],
+  [
+    "Sound card / audio interface",
+    "Accessories",
+    "audio",
+    "Handles audio input and output, often with additional ports.",
+    "Microphone inputs, outputs and driver support."
+  ],
+  [
+    "Optical drive",
+    "Memory & storage",
+    "optical",
+    "Reads or writes compatible CDs, DVDs or Blu-ray discs.",
+    "Disc format and connection."
+  ],
+  [
+    "HDMI / DisplayPort cable",
+    "Accessories",
+    "cable",
+    "Carries digital video and usually audio to a display.",
+    "Resolution, refresh rate and cable specification."
+  ],
+  [
+    "USB cable",
+    "Accessories",
+    "usbcable",
+    "Transfers data or power between compatible devices.",
+    "Connector shape does not guarantee speed or charging support."
+  ],
+  [
+    "NPU (neural processor)",
+    "Processing",
+    "npu",
+    "Accelerates certain AI tasks efficiently when software supports it.",
+    "Supported applications and platform; TOPS alone is not enough."
+  ]
+];
+const IMAGES = {"wifi": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PHJlY3QgeD0iNTgiIHk9IjUyIiB3aWR0aD0iMTc1IiBoZWlnaHQ9IjExMCIgcng9IjciIGZpbGw9IiMyNzdhNzIiLz48cmVjdCB4PSI4MyIgeT0iNzIiIHdpZHRoPSI4NSIgaGVpZ2h0PSI2NiIgcng9IjQiIGZpbGw9IiNjN2QxZDgiLz48cmVjdCB4PSIxNzIiIHk9Ijc5IiB3aWR0aD0iMjkiIGhlaWdodD0iMzAiIGZpbGw9IiMyMzNlNTIiLz48Y2lyY2xlIGN4PSIyMDMiIGN5PSI2NSIgcj0iNiIgZmlsbD0iI2RmYjE1MCIvPjxjaXJjbGUgY3g9IjIxOCIgY3k9IjY1IiByPSI2IiBmaWxsPSIjZGZiMTUwIi8+PHBhdGggZD0iTTIwMyA2NVExOTIgMzAgMTYwIDIyTTIxOCA2NVEyNDUgMzAgMjY2IDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiM0MjU1NmEiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjY1IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iNzQiIHk9IjE1MyIgd2lkdGg9IjUiIGhlaWdodD0iMTMiIGZpbGw9IiNkNmIyNWEiLz48cmVjdCB4PSI4MyIgeT0iMTUzIiB3aWR0aD0iNSIgaGVpZ2h0PSIxMyIgZmlsbD0iI2Q2YjI1YSIvPjxyZWN0IHg9IjkyIiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTAxIiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTEwIiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTE5IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTI4IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTM3IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTQ2IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTU1IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTY0IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTczIiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTgyIiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTkxIiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjAwIiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjA5IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjE4IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjI3IiB5PSIxNTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PGNpcmNsZSBjeD0iNzAiIGN5PSI2NCIgcj0iNSIgZmlsbD0iI2RjZWFmYSIvPjwvc3ZnPg==", "board": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSI0NSIgeT0iMTUiIHdpZHRoPSIyMzAiIGhlaWdodD0iMTkwIiByeD0iOCIgZmlsbD0iIzIxNmI2OSIvPjxyZWN0IHg9Ijc1IiB5PSI0MCIgd2lkdGg9Ijg1IiBoZWlnaHQ9Ijg1IiBmaWxsPSIjY2JkNWRmIi8+PHJlY3QgeD0iOTAiIHk9IjU1IiB3aWR0aD0iNTUiIGhlaWdodD0iNTUiIGZpbGw9IiM1MzZhODAiLz48cGF0aCBkPSJNMTgwIDM1djExMCBNMTk1IDM1djExMCBNMjEwIDM1djExMCBNMjI1IDM1djExMCBNNjUgMTUwaDEwMCBNNjUgMTcwaDEwMCIgc3Ryb2tlPSIjYzZkOGU3IiBzdHJva2Utd2lkdGg9IjgiLz48Y2lyY2xlIGN4PSIyNDUiIGN5PSIxNzAiIHI9IjE1IiBmaWxsPSIjYTliOWM5Ii8+PC9zdmc+", "router": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzYiIHk9IjEwMSIgd2lkdGg9IjIyOCIgaGVpZ2h0PSI1MiIgcng9IjEwIi8+PHBhdGggZD0iTTY2IDEwMVYzOW0xNjggNjJWMzlNMTI2IDEyNmgxM20xNCAwaDEzbTE0IDBoMTMiLz48L2c+PC9zdmc+", "capture": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNTciIHk9IjU1IiB3aWR0aD0iMTg2IiBoZWlnaHQ9IjkxIiByeD0iMTAiLz48cGF0aCBkPSJNODMgODRoNDl2MjhIODN6TTE3MCA4NGg0OXYyOGgtNDl6TTEzOSA5OGgyNCIvPjwvZz48L3N2Zz4=", "optical": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzYiIHk9IjUyIiB3aWR0aD0iMjI4IiBoZWlnaHQ9Ijk4IiByeD0iOCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEwMSIgcj0iNDIiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMDEiIHI9IjgiLz48cGF0aCBkPSJNNTMgMTQwaDE5NCIvPjwvZz48L3N2Zz4=", "monitor": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSIzNSIgeT0iMjAiIHdpZHRoPSIyNTAiIGhlaWdodD0iMTQ1IiByeD0iOCIgZmlsbD0iIzM0NDY1YiIvPjxyZWN0IHg9IjQ3IiB5PSIzMiIgd2lkdGg9IjIyNiIgaGVpZ2h0PSIxMjAiIGZpbGw9IiNhOWQ0ZmEiLz48cGF0aCBkPSJNMTYwIDE2NXYzMCBNMTEwIDE5OGgxMDAiIHN0cm9rZT0iIzM0NDY1YiIgc3Ryb2tlLXdpZHRoPSIxMiIvPjwvc3ZnPg==", "strip": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMjkiIHk9IjczIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjYzIiByeD0iMTAiLz48cGF0aCBkPSJNMjkgMTA1SDEyTTcyIDkxdjEybTEyLTEydjEybTQyLTEydjEybTEyLTEydjEybTQyLTEydjEybTEyLTEydjEyIi8+PGNpcmNsZSBjeD0iNzgiIGN5PSIxMTgiIHI9IjQiLz48Y2lyY2xlIGN4PSIxMzIiIGN5PSIxMTgiIHI9IjQiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSIxMTgiIHI9IjQiLz48L2c+PC9zdmc+", "audio": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzkiIHk9IjU4IiB3aWR0aD0iMjIyIiBoZWlnaHQ9IjkzIiByeD0iMTAiLz48Y2lyY2xlIGN4PSI4NSIgY3k9IjEwNCIgcj0iMjQiLz48Y2lyY2xlIGN4PSIxNTUiIGN5PSIxMDQiIHI9IjE1Ii8+PGNpcmNsZSBjeD0iMjEyIiBjeT0iMTA0IiByPSIxNSIvPjwvZz48L3N2Zz4=", "headphones": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTY3IDExMlY4NWE4MyA4MyAwIDAgMSAxNjYgMHYyNyIvPjxyZWN0IHg9IjYwIiB5PSIxMDMiIHdpZHRoPSI0OCIgaGVpZ2h0PSI3MyIgcng9IjE2Ii8+PHJlY3QgeD0iMTkyIiB5PSIxMDMiIHdpZHRoPSI0OCIgaGVpZ2h0PSI3MyIgcng9IjE2Ii8+PC9nPjwvc3ZnPg==", "fan": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNzYiIHk9IjI1IiB3aWR0aD0iMTQ4IiBoZWlnaHQ9IjE0OCIgcng9IjE1Ii8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iOTkiIHI9IjU4Ii8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iOTkiIHI9IjEyIi8+PHBhdGggZD0iTTE1MCA4NVExMDIgMjggMTA1IDkwTDEzOCA5OU0xNjMgOTlRMjE5IDUxIDE5OSAxMTJMMTUwIDExMU0xNTAgMTExUTE3OCAxNzQgMTI2IDE0OEwxMzggMTA0Ii8+PC9nPjwvc3ZnPg==", "case": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iODkiIHk9IjE2IiB3aWR0aD0iMTIyIiBoZWlnaHQ9IjE3MCIgcng9IjgiLz48cmVjdCB4PSIxMDMiIHk9IjI5IiB3aWR0aD0iNzkiIGhlaWdodD0iMTM4IiByeD0iNCIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjY1IiByPSIyMyIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjEyMCIgcj0iMjMiLz48Y2lyY2xlIGN4PSIxOTciIGN5PSIzOCIgcj0iNCIvPjwvZz48L3N2Zz4=", "mic": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTIwIiB5PSIyNCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjEwNCIgcng9IjMwIi8+PHBhdGggZD0iTTEwMyA5MXYxMmE0NyA0NyAwIDAgMCA5NCAwVjkxTTE1MCAxNTB2MjVtLTM0IDBoNjhNMTI4IDU1aDQ0bS00NCAxNmg0NCIvPjwvZz48L3N2Zz4=", "tablet": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzAiIHk9IjM1IiB3aWR0aD0iMjE4IiBoZWlnaHQ9IjEzMyIgcng9IjEwIi8+PHJlY3QgeD0iNDgiIHk9IjQ5IiB3aWR0aD0iMTY0IiBoZWlnaHQ9IjEwNSIvPjxwYXRoIGQ9Ik0yMzAgMTQ5bDQ4LTExMCA4IDQtNDggMTEwLTEyIDEyeiIvPjwvZz48L3N2Zz4=", "speaker": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTAwIiB5PSIxOCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNjQiIHJ4PSI4Ii8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iNjEiIHI9IjIxIi8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iMTMwIiByPSIzNyIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMCIgcj0iMTIiLz48L2c+PC9zdmc+", "cpu": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSI4NSIgeT0iMzUiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9IiM2YTg3OWUiLz48cmVjdCB4PSIxMDUiIHk9IjU1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjExMCIgcng9IjgiIGZpbGw9IiNkNWUyZWMiLz48cGF0aCBkPSJNOTUgMjV2MTAgTTk1IDE4NXYxMCIgc3Ryb2tlPSIjYzVhMzRkIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTEwIDI1djEwIE0xMTAgMTg1djEwIiBzdHJva2U9IiNjNWEzNGQiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0xMjUgMjV2MTAgTTEyNSAxODV2MTAiIHN0cm9rZT0iI2M1YTM0ZCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTE0MCAyNXYxMCBNMTQwIDE4NXYxMCIgc3Ryb2tlPSIjYzVhMzRkIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTU1IDI1djEwIE0xNTUgMTg1djEwIiBzdHJva2U9IiNjNWEzNGQiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0xNzAgMjV2MTAgTTE3MCAxODV2MTAiIHN0cm9rZT0iI2M1YTM0ZCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTE4NSAyNXYxMCBNMTg1IDE4NXYxMCIgc3Ryb2tlPSIjYzVhMzRkIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMjAwIDI1djEwIE0yMDAgMTg1djEwIiBzdHJva2U9IiNjNWEzNGQiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0yMTUgMjV2MTAgTTIxNSAxODV2MTAiIHN0cm9rZT0iI2M1YTM0ZCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PC9zdmc+", "scanner": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNDMiIHk9IjgyIiB3aWR0aD0iMjE0IiBoZWlnaHQ9Ijg1IiByeD0iMTAiLz48cGF0aCBkPSJNNDggNzdsMzktNTRoMTUzbC05IDU0ek03NSAxMDBoMTUwdjQxSDc1eiIvPjwvZz48L3N2Zz4=", "ups": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iODgiIHk9IjIxIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjE2MCIgcng9IjkiLz48cmVjdCB4PSIxMDciIHk9IjQwIiB3aWR0aD0iODYiIGhlaWdodD0iMzciIHJ4PSI1Ii8+PHBhdGggZD0iTTE1NyA5MmwtMjUgMzRoMjBsLTEwIDI5IDI3LTM2aC0yMXoiLz48L2c+PC9zdmc+", "external": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNjYiIHk9IjM2IiB3aWR0aD0iMTY4IiBoZWlnaHQ9IjEyOCIgcng9IjEzIi8+PHBhdGggZD0iTTEwMCA3MmgxMDBtLTEwMCAxNmgxMDBNMTUwIDE2NHYyMGg3NiIvPjxjaXJjbGUgY3g9IjIwNCIgY3k9IjEzOCIgcj0iNSIvPjwvZz48L3N2Zz4=", "keyboard": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSIyMCIgeT0iNjUiIHdpZHRoPSIyODAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMzNDQ2NWIiLz48cmVjdCB4PSIzMiIgeT0iNzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSI1NiIgeT0iNzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSI4MCIgeT0iNzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIxMDQiIHk9Ijc4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMTI4IiB5PSI3OCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjE1MiIgeT0iNzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIxNzYiIHk9Ijc4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMjAwIiB5PSI3OCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjIyNCIgeT0iNzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIyNDgiIHk9Ijc4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMjcyIiB5PSI3OCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjMyIiB5PSI5OCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjU2IiB5PSI5OCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjgwIiB5PSI5OCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjEwNCIgeT0iOTgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIxMjgiIHk9Ijk4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMTUyIiB5PSI5OCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjE3NiIgeT0iOTgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIyMDAiIHk9Ijk4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMjI0IiB5PSI5OCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjI0OCIgeT0iOTgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIyNzIiIHk9Ijk4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMzIiIHk9IjExOCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjU2IiB5PSIxMTgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSI4MCIgeT0iMTE4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMTA0IiB5PSIxMTgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIxMjgiIHk9IjExOCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjE1MiIgeT0iMTE4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMTc2IiB5PSIxMTgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIyMDAiIHk9IjExOCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjIyNCIgeT0iMTE4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMjQ4IiB5PSIxMTgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIyNzIiIHk9IjExOCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjMyIiB5PSIxMzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSI1NiIgeT0iMTM4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iODAiIHk9IjEzOCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjEwNCIgeT0iMTM4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMTI4IiB5PSIxMzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIxNTIiIHk9IjEzOCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjE3NiIgeT0iMTM4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMjAwIiB5PSIxMzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48cmVjdCB4PSIyMjQiIHk9IjEzOCIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE1IiByeD0iMiIgZmlsbD0iI2NiZDhlNSIvPjxyZWN0IHg9IjI0OCIgeT0iMTM4IiB3aWR0aD0iMTkiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSIjY2JkOGU1Ii8+PHJlY3QgeD0iMjcyIiB5PSIxMzgiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9IiNjYmQ4ZTUiLz48L3N2Zz4=", "controller": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTcwIDU4cTgwLTI0IDE2MCAwbDM1IDc3cTggMzgtMjYgMjlsLTUyLTQ0aC03NGwtNTIgNDRxLTM0IDktMjYtMjl6TTc5IDg4aDQwbS0yMC0yMHY0MCIvPjxjaXJjbGUgY3g9IjIwNyIgY3k9Ijc4IiByPSI2Ii8+PGNpcmNsZSBjeD0iMjI1IiBjeT0iOTciIHI9IjYiLz48Y2lyY2xlIGN4PSIxODkiIGN5PSI5NyIgcj0iNiIvPjwvZz48L3N2Zz4=", "gpu": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSIyNSIgeT0iNTUiIHdpZHRoPSIyNzAiIGhlaWdodD0iMTE1IiByeD0iOSIgZmlsbD0iIzM0NDY1YiIvPjxjaXJjbGUgY3g9IjEwNSIgY3k9IjExMiIgcj0iNDIiIGZpbGw9IiM5ZWI2Y2IiLz48Y2lyY2xlIGN4PSIyMTUiIGN5PSIxMTIiIHI9IjQyIiBmaWxsPSIjOWViNmNiIi8+PGNpcmNsZSBjeD0iMTA1IiBjeT0iMTEyIiByPSIxMyIgZmlsbD0iIzM0NDY1YiIvPjxjaXJjbGUgY3g9IjIxNSIgY3k9IjExMiIgcj0iMTMiIGZpbGw9IiMzNDQ2NWIiLz48L3N2Zz4=", "projector": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzUiIHk9IjY0IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjgzIiByeD0iMTUiLz48Y2lyY2xlIGN4PSIyMDYiIGN5PSIxMDUiIHI9IjMxIi8+PGNpcmNsZSBjeD0iMjA2IiBjeT0iMTA1IiByPSIxNSIvPjxwYXRoIGQ9Ik01NyA4OGg3NG0tNzQgMTdoNzRtLTc0IDE3aDc0Ii8+PC9nPjwvc3ZnPg==", "nvme": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzUiIHk9IjY2IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjU1IiByeD0iNyIvPjxyZWN0IHg9IjUyIiB5PSI3NyIgd2lkdGg9IjQwIiBoZWlnaHQ9IjMyIi8+PHJlY3QgeD0iMTA0IiB5PSI3NyIgd2lkdGg9IjQwIiBoZWlnaHQ9IjMyIi8+PHJlY3QgeD0iMTU1IiB5PSI3NyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjMyIi8+PHBhdGggZD0iTTIyNSA2OXY0OG05LTQ4djQ4bTktNDh2NDgiLz48L2c+PC9zdmc+", "usb": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNTIiIHk9IjY3IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjY2IiByeD0iMTAiLz48cGF0aCBkPSJNMTg4IDc5aDY2djQyaC02Nk0yMTkgODd2MTBtMTUtMTB2MTAiLz48L2c+PC9zdmc+", "webcam": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNjMiIHk9IjQ2IiB3aWR0aD0iMTc0IiBoZWlnaHQ9Ijg2IiByeD0iMzUiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSI4OSIgcj0iMjgiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSI4OSIgcj0iMTIiLz48cGF0aCBkPSJNMTI3IDEzMnYyNWg0NnYtMjVNMTA5IDE1N2g4MiIvPjwvZz48L3N2Zz4=", "ram": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSIyNSIgeT0iNjUiIHdpZHRoPSIyNzAiIGhlaWdodD0iODUiIHJ4PSI1IiBmaWxsPSIjMjQ2ZDYzIi8+PHJlY3QgeD0iNDIiIHk9IjgwIiB3aWR0aD0iMzYiIGhlaWdodD0iNDUiIHJ4PSIzIiBmaWxsPSIjMjYzOTRjIi8+PHJlY3QgeD0iODciIHk9IjgwIiB3aWR0aD0iMzYiIGhlaWdodD0iNDUiIHJ4PSIzIiBmaWxsPSIjMjYzOTRjIi8+PHJlY3QgeD0iMTMyIiB5PSI4MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjQ1IiByeD0iMyIgZmlsbD0iIzI2Mzk0YyIvPjxyZWN0IHg9IjE3NyIgeT0iODAiIHdpZHRoPSIzNiIgaGVpZ2h0PSI0NSIgcng9IjMiIGZpbGw9IiMyNjM5NGMiLz48cmVjdCB4PSIyMjIiIHk9IjgwIiB3aWR0aD0iMzYiIGhlaWdodD0iNDUiIHJ4PSIzIiBmaWxsPSIjMjYzOTRjIi8+PHBhdGggZD0iTTQwIDE1MGgyNDAiIHN0cm9rZT0iI2Q0YWQ0OSIgc3Ryb2tlLXdpZHRoPSIxMiIvPjwvc3ZnPg==", "cable": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYwIDUydjI4cTAgNTAgOTAgNTB0OTAtNTBWNTJNMzkgMjZoNDJ2MzFIMzl6TTIxOSAyNmg0MnYzMWgtNDJ6Ii8+PC9nPjwvc3ZnPg==", "paste": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTcxIDEyOGwxMTAtNzYgMjYgMzUtMTEwIDc3ek0xODEgNTJsMTctMTMgMjcgMzYtMTggMTJNNzEgMTI4bC0yMiAyNCA0OCAxMk0xOTggMzlsMjAtMTQgMTIgMTYtMjAgMTQiLz48L2c+PC9zdmc+", "mouse": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSIxMDUiIHk9IjI1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjE3MCIgcng9IjU1IiBmaWxsPSIjNjA3ZDk5Ii8+PHBhdGggZD0iTTE2MCAyNXY2NSBNMTA1IDkwaDExMCIgc3Ryb2tlPSIjZGNlNWVkIiBzdHJva2Utd2lkdGg9IjQiLz48cmVjdCB4PSIxNTQiIHk9IjQ1IiB3aWR0aD0iMTIiIGhlaWdodD0iMjUiIHJ4PSI2IiBmaWxsPSIjMjYzOTRjIi8+PC9zdmc+", "battery": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTUwIiBjeT0iOTgiIHI9IjY1Ii8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iOTgiIHI9IjUyIi8+PHBhdGggZD0iTTEzMCA5OGg0MG0tMjAtMjB2NDAiLz48L2c+PC9zdmc+", "ssd": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSI2NSIgeT0iMzUiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9IiMzNDQ2NWIiLz48cmVjdCB4PSI5MCIgeT0iNjUiIHdpZHRoPSIxNDAiIGhlaWdodD0iNzUiIHJ4PSI1IiBmaWxsPSIjYTljNWUxIi8+PHRleHQgeD0iMTYwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMxNzI2M2MiPlNTRDwvdGV4dD48L3N2Zz4=", "printer": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNTMiIHk9IjYzIiB3aWR0aD0iMTk0IiBoZWlnaHQ9Ijg4IiByeD0iMTAiLz48cGF0aCBkPSJNOTIgNjNWMjVoMTE2djM4TTkxIDExN2gxMTh2NjVIOTF6TTExMSAxNDBoNzltLTc5IDE2aDc5Ii8+PGNpcmNsZSBjeD0iMjI1IiBjeT0iODMiIHI9IjUiLz48L2c+PC9zdmc+", "hub": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzQiIHk9Ijc3IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjY4IiByeD0iOCIvPjxwYXRoIGQ9Ik01NCA5NWg0MnYyN0g1NHpNMTExIDk1aDQydjI3aC00MnpNMTY4IDk1aDQydjI3aC00MnpNMTUwIDc3VjQwaC00NSIvPjwvZz48L3N2Zz4=", "reader": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNDAiIHk9IjEwNCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSI0NSIgcng9IjkiLz48cGF0aCBkPSJNNzIgMTI3aDE1M00xMDIgMTA0VjI1aDY0bDI3IDI4djUxTTExOSA0MHYzMG0xNC0zMHYzMG0xNC0zMHYzMCIvPjwvZz48L3N2Zz4=", "hdd": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSI3MCIgeT0iMjAiIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMTAiIGZpbGw9IiM4ZWEyYjUiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMDUiIHI9IjY4IiBmaWxsPSIjZGNlNWVkIi8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iMTA1IiByPSIxMyIgZmlsbD0iIzY0N2I5MSIvPjxwYXRoIGQ9Ik0yMjUgMTcwTDE2MCAxMTAiIHN0cm9rZT0iIzM0NDY1YiIgc3Ryb2tlLXdpZHRoPSIxMiIvPjwvc3ZnPg==", "psu": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjIwIj48cmVjdCB4PSI2NSIgeT0iMzUiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTUwIiByeD0iOCIgZmlsbD0iIzM0NDY1YiIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjExMCIgcj0iNjAiIGZpbGw9IiM4MTk3YWQiLz48cGF0aCBkPSJNMTEwIDcwaDEwMCIgc3Ryb2tlPSIjMzQ0NjViIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTEwIDgyaDEwMCIgc3Ryb2tlPSIjMzQ0NjViIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTEwIDk0aDEwMCIgc3Ryb2tlPSIjMzQ0NjViIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTEwIDEwNmgxMDAiIHN0cm9rZT0iIzM0NDY1YiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTExMCAxMThoMTAwIiBzdHJva2U9IiMzNDQ2NWIiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0xMTAgMTMwaDEwMCIgc3Ryb2tlPSIjMzQ0NjViIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTEwIDE0MmgxMDAiIHN0cm9rZT0iIzM0NDY1YiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTExMCAxNTRoMTAwIiBzdHJva2U9IiMzNDQ2NWIiIHN0cm9rZS13aWR0aD0iNSIvPjwvc3ZnPg==", "aio": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzIiIHk9IjM1IiB3aWR0aD0iOTAiIGhlaWdodD0iMTMyIiByeD0iOCIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNzQiIHI9IjMwIi8+PGNpcmNsZSBjeD0iNzciIGN5PSIxMjgiIHI9IjMwIi8+PHJlY3QgeD0iMTk5IiB5PSI4OSIgd2lkdGg9IjY3IiBoZWlnaHQ9IjYwIiByeD0iMTMiLz48cGF0aCBkPSJNMTIyIDUwUTI0MCAzMCAyMzAgODlNMTIyIDYzUTIwOSA1MCAyMTMgODkiLz48L2c+PC9zdmc+", "ethernet": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PGcgZmlsbD0iI2M3ZTJmZiIgc3Ryb2tlPSIjMjE1ODhiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQ4IDYyaDExMHY3N0g0OHpNMTU4IDgwaDQxdjQxaC00MW00MS0yMGg1OE02NSA4MGg3NnY0Mkg2NXpNNzggODJ2MTdtMTQtMTd2MTdtMTQtMTd2MTdtMTQtMTd2MTciLz48L2c+PC9zdmc+", "aircooler": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PHJlY3QgeD0iODIiIHk9IjEwNSIgd2lkdGg9IjEzNiIgaGVpZ2h0PSI2NCIgcng9IjUiIGZpbGw9IiM5ZWFmYmQiLz48cGF0aCBkPSJNOTAgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xMDEgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xMTIgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xMjMgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xMzQgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xNDUgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xNTYgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xNjcgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xNzggMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xODkgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yMDAgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yMTEgMTA5djU2IiBzdHJva2U9IiNlNWVmZjkiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9Ijc2IiB5PSIzMyIgd2lkdGg9IjE0OCIgaGVpZ2h0PSI3OSIgcng9IjEyIiBmaWxsPSIjMzQ0OTVlIi8+PGVsbGlwc2UgY3g9IjE1MCIgY3k9IjczIiByeD0iNTciIHJ5PSIzMiIgZmlsbD0iI2E5ZDRmMiIvPjxlbGxpcHNlIGN4PSIxNTAiIGN5PSI3MyIgcng9IjEzIiByeT0iMTAiIGZpbGw9IiMzNDQ5NWUiLz48cGF0aCBkPSJNMTUwIDYyUTExMiA0MCAxMTAgNjdMMTM3IDc0TTE2MiA3M1ExOTYgNDkgMjAxIDgwTDE2NCA4NE0xNDkgODRRMTc4IDEwMSAxNDYgMTAyTDEzOSA4NSIgZmlsbD0iIzM0NDk1ZSIvPjxyZWN0IHg9IjEwNSIgeT0iMTY5IiB3aWR0aD0iOTAiIGhlaWdodD0iOSIgcng9IjMiIGZpbGw9IiNjMThiNGIiLz48L3N2Zz4=", "modem": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PHJlY3QgeD0iOTIiIHk9IjIyIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjE1NSIgcng9IjE1IiBmaWxsPSIjZTNlYmYyIiBzdHJva2U9IiMzMzRkNjciIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjEwNyIgeT0iNDAiIHdpZHRoPSI4NiIgaGVpZ2h0PSIxMDYiIHJ4PSI4IiBmaWxsPSIjZjlmYmZkIi8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iNTMiIHI9IjQiIGZpbGw9IiMyOWE2NzUiLz48cGF0aCBkPSJNMTI4IDUzaDQyIiBzdHJva2U9IiM4YTljYWMiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjExNiIgY3k9IjcwIiByPSI0IiBmaWxsPSIjMjlhNjc1Ii8+PHBhdGggZD0iTTEyOCA3MGg0MiIgc3Ryb2tlPSIjOGE5Y2FjIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIxMTYiIGN5PSI4NyIgcj0iNCIgZmlsbD0iIzI5YTY3NSIvPjxwYXRoIGQ9Ik0xMjggODdoNDIiIHN0cm9rZT0iIzhhOWNhYyIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iMTA0IiByPSI0IiBmaWxsPSIjMjlhNjc1Ii8+PHBhdGggZD0iTTEyOCAxMDRoNDIiIHN0cm9rZT0iIzhhOWNhYyIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iMTIxIiByPSI0IiBmaWxsPSIjMjlhNjc1Ii8+PHBhdGggZD0iTTEyOCAxMjFoNDIiIHN0cm9rZT0iIzhhOWNhYyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTE1MCAxNzd2MTFoNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ1NWE3MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PC9zdmc+", "touchscreen": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PHJlY3QgeD0iMzgiIHk9IjE4IiB3aWR0aD0iMjI0IiBoZWlnaHQ9IjE0MiIgcng9IjEwIiBmaWxsPSIjMjUzODRkIi8+PHJlY3QgeD0iNDciIHk9IjI3IiB3aWR0aD0iMjA2IiBoZWlnaHQ9IjEyNCIgcng9IjQiIGZpbGw9IiNiNmRmZmYiLz48cmVjdCB4PSI2OCIgeT0iNDIiIHdpZHRoPSI2NSIgaGVpZ2h0PSI0MiIgcng9IjYiIGZpbGw9IiM0YjkzY2EiLz48cmVjdCB4PSIxNDAiIHk9IjQyIiB3aWR0aD0iODUiIGhlaWdodD0iNDIiIHJ4PSI2IiBmaWxsPSIjNmVhZjhjIi8+PHJlY3QgeD0iNjgiIHk9IjkxIiB3aWR0aD0iMTU3IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI2YwZjZmYyIvPjxwYXRoIGQ9Ik0xNTAgMTYwdjE5bS00OCA0aDk2IiBzdHJva2U9IiMyNTM4NGQiIHN0cm9rZS13aWR0aD0iOCIvPjxjaXJjbGUgY3g9IjE3MyIgY3k9IjEwOSIgcj0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UxOWM2MSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTE5MCAxNzJsLTI2LTM4Yy01LTggNC0xNCAxMC03bDkgMTItMTItMzVjLTItNyA4LTExIDExLTRsMTQgMzFjMTEtOCAyMSAyIDI2IDExbDE1IDMweiIgZmlsbD0iI2U2YmE5NyIgc3Ryb2tlPSIjYTk3NjUwIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=", "headset": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PHBhdGggZD0iTTc3IDExNlY5MGE3MyA3MyAwIDAgMSAxNDYgMHYyNiIgc3Ryb2tlPSIjMzQ0OTVlIiBzdHJva2Utd2lkdGg9IjE1IiBmaWxsPSJub25lIi8+PHJlY3QgeD0iNjUiIHk9Ijk5IiB3aWR0aD0iNDYiIGhlaWdodD0iNzIiIHJ4PSIxNyIgZmlsbD0iIzM0NDk1ZSIvPjxyZWN0IHg9IjE4OSIgeT0iOTkiIHdpZHRoPSI0NiIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzQ0OTVlIi8+PHJlY3QgeD0iMTAwIiB5PSIxMDUiIHdpZHRoPSIxNCIgaGVpZ2h0PSI2MCIgcng9IjYiIGZpbGw9IiNhOWJhY2MiLz48cmVjdCB4PSIxODYiIHk9IjEwNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjYwIiByeD0iNiIgZmlsbD0iI2E5YmFjYyIvPjxwYXRoIGQ9Ik0yMTMgMTU0cTAgMzMtNTIgMjkiIHN0cm9rZT0iIzM0NDk1ZSIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIi8+PHJlY3QgeD0iMTQzIiB5PSIxNzYiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiMzNDQ5NWUiLz48L3N2Zz4=", "usbcable": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PHBhdGggZD0iTTc1IDUwdjU0cTAgNTUgNzUgNTV0NzUtNTVWNTAiIHN0cm9rZT0iIzNmNTI2OCIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIi8+PHJlY3QgeD0iNTQiIHk9IjMxIiB3aWR0aD0iNDIiIGhlaWdodD0iMzciIHJ4PSI1IiBmaWxsPSIjMzQ0OTVlIi8+PHJlY3QgeD0iNjEiIHk9IjEzIiB3aWR0aD0iMjgiIGhlaWdodD0iMTkiIHJ4PSIyIiBmaWxsPSIjYjljN2QxIi8+PHJlY3QgeD0iNjUiIHk9IjE2IiB3aWR0aD0iMjAiIGhlaWdodD0iNiIgZmlsbD0iIzQzOGNjOCIvPjxyZWN0IHg9IjIwOCIgeT0iMzEiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzNyIgcng9IjYiIGZpbGw9IiMzNDQ5NWUiLz48cmVjdCB4PSIyMTUiIHk9IjE2IiB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjYjljN2QxIi8+PHRleHQgeD0iNzUiIHk9IjkxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzQ0OTVlIiBmb250LXNpemU9IjEyIj5VU0ItQTwvdGV4dD48dGV4dCB4PSIyMjUiIHk9IjkxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzQ0OTVlIiBmb250LXNpemU9IjEyIj5VU0ItQzwvdGV4dD48L3N2Zz4=", "npu": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjZTlmM2ZmIi8+PHJlY3QgeD0iNDAiIHk9IjUzIiB3aWR0aD0iMjIwIiBoZWlnaHQ9Ijk0IiByeD0iNiIgZmlsbD0iIzI2N2I3MiIvPjxyZWN0IHg9IjkyIiB5PSI2NyIgd2lkdGg9Ijc1IiBoZWlnaHQ9IjY2IiByeD0iNCIgZmlsbD0iIzI2MzY0YSIvPjx0ZXh0IHg9IjEyOSIgeT0iMTA2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZTJmMWZjIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iYm9sZCI+TlBVPC90ZXh0PjxyZWN0IHg9IjE4MiIgeT0iNzMiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiM0MjU2NmMiLz48cmVjdCB4PSIxODIiIHk9IjEwNSIgd2lkdGg9IjQyIiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iIzQyNTY2YyIvPjxyZWN0IHg9IjQ1IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iNTQiIHk9IjEzOCIgd2lkdGg9IjUiIGhlaWdodD0iMTMiIGZpbGw9IiNkNmIyNWEiLz48cmVjdCB4PSI2MyIgeT0iMTM4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMyIgZmlsbD0iI2Q2YjI1YSIvPjxyZWN0IHg9IjcyIiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iODEiIHk9IjEzOCIgd2lkdGg9IjUiIGhlaWdodD0iMTMiIGZpbGw9IiNkNmIyNWEiLz48cmVjdCB4PSI5MCIgeT0iMTM4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxMyIgZmlsbD0iI2Q2YjI1YSIvPjxyZWN0IHg9Ijk5IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTA4IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTE3IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTI2IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTM1IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTQ0IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTUzIiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTYyIiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTcxIiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTgwIiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTg5IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMTk4IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjA3IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjE2IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjI1IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjM0IiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjQzIiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PHJlY3QgeD0iMjUyIiB5PSIxMzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzIiBmaWxsPSIjZDZiMjVhIi8+PGNpcmNsZSBjeD0iNTIiIGN5PSI2NSIgcj0iNSIgZmlsbD0iI2U4ZjJmYiIvPjxjaXJjbGUgY3g9IjI0OCIgY3k9IjY1IiByPSI1IiBmaWxsPSIjZThmMmZiIi8+PC9zdmc+"};
+const PHOTO_FILES = {
+  "cpu": "Intel i9-14900KF CPU.jpg",
+  "board": "MicroATX Motherboard with AMD Athlon Processor 2 Digon3.jpg",
+  "ram": "168 pin and 184 pin DIMM.jpg",
+  "ssd": "2023 Dysk SSD Patriot P210 1TB.jpg",
+  "hdd": "ST3320620AS.jpg",
+  "gpu": "Palit GeForce RTX 5090 Gamerock 20250530 HOF4166 RAW-Export.png",
+  "psu": "ATX Computer power supply unit.jpg",
+  "keyboard": "LenovoKeyboard.jpg",
+  "mouse": "3-Tasten-Maus Microsoft.jpg",
+  "monitor": "Monitor-Eizo-CG277-BK-27inches-01.jpg",
+  "nvme": "NVMe SSd.jpg",
+  "aircooler": "AMD heatsink and fan.jpg",
+  "aio": "H115i liquid cooler.jpg",
+  "fan": "80mm fan.jpg",
+  "case": "Gabinete99.jpg",
+  "paste": "Thermal greases.JPG",
+  "battery": "Coin-cells.jpg",
+  "wifi": "Atheros AR2B22-0012.jpg",
+  "ethernet": "Ethernet pci card.jpg",
+  "router": "D-Link DI-524.jpg",
+  "modem": "CBN CG3368 cable modem.jpg",
+  "webcam": "Logicool StreamCam (cropped).jpg",
+  "mic": "Shure mikrofon 55S.jpg",
+  "scanner": "Epson V850 scanner open 20230920.jpg",
+  "controller": "Nintendo-Switch-Pro-Controller-FL.jpg",
+  "tablet": "Graphics tablet.jpg",
+  "touchscreen": "Hear Music touchscreen.jpg",
+  "printer": "HP Laserjet 5 DN 1.jpg",
+  "speaker": "Logitech-usb-speakers.jpg",
+  "headphones": "Słuchawki referencyjne K-701 firmy AKG.jpg",
+  "headset": "Plantronics headset.jpg",
+  "projector": "Projektor PGD2870W firmy Sharp.jpg",
+  "usb": "SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg",
+  "external": "USB-Hard-Drive.jpg",
+  "reader": "Kingston FCR-HS219-1 20110523.jpg",
+  "hub": "USB hub.jpg",
+  "ups": "UPSAPC.jpg",
+  "strip": "Tricklestar Plug Strip.jpg",
+  "capture": "TerraTec Grabby-40656.jpg",
+  "audio": "KL Creative Labs Soundblaster Live Value CT4670 (cropped and transparent).png",
+  "optical": "Sony CRX310S-Internal-PC-DVD-Drive-Opened.jpg",
+  "cable": "HDMI-Connector.jpg",
+  "usbcable": "USB-C plug, focus stacked.jpg",
+  "npu": "Raspberry Pi 5 Hailo AI Accelerator Module.jpg"
+};
+const DIRECT_PHOTOS = {
+  "board": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg/960px-MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg", "backup": "https://upload.wikimedia.org/wikipedia/commons/d/dd/MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg", "original": "https://upload.wikimedia.org/wikipedia/commons/d/dd/MicroATX_Motherboard_with_AMD_Athlon_Processor_2_Digon3.jpg", "artist": "Jonathan Zander (Digon3)", "license": "CC BY-SA 3.0"},
+  "psu": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/ATX_Computer_power_supply_unit.jpg/330px-ATX_Computer_power_supply_unit.jpg",
+    "backup": "https://upload.wikimedia.org/wikipedia/commons/a/af/ATX_Computer_power_supply_unit.jpg",
+    "artist": "Dmitry Makeev",
+    "license": "CC BY-SA 4.0"
+  },
+  "ethernet": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Ethernet_pci_card.jpg/330px-Ethernet_pci_card.jpg",
+    "backup": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Ethernet_pci_card.jpg",
+    "artist": "Sub",
+    "license": "Public domain"
+  },
+  "ups": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/UPSAPC.jpg/330px-UPSAPC.jpg",
+    "backup": "https://upload.wikimedia.org/wikipedia/commons/b/b0/UPSAPC.jpg",
+    "artist": "AnthDaniel",
+    "license": "CC BY-SA 3.0"
+  }
+};
