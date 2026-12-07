@@ -129,3 +129,6 @@ footer{padding:30px 0 18px}.footer-grid{display:grid;grid-template-columns:1.5fr
 
 /* Final keyboard and readability refinements */
 :where(a,button,summary,input,select,textarea,[tabindex="0"]):focus-visible{outline:3px solid var(--blue);outline-offset:3px}html[data-theme=dark] :where(a,button,summary,input,select,textarea,[tabindex="0"]):focus-visible{outline-color:#93c5fd}.hero :focus-visible,footer :focus-visible{outline-color:#93c5fd}.photo-link:focus-visible{outline-offset:2px}header .navdrop a{min-height:34px} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Computer types and glossary visual examples */
+#types .type-example img{height:185px;max-height:185px;width:100%;object-fit:contain}#types .type-example{margin-bottom:14px}#glossaryGrid article{align-self:start}#glossaryGrid .glossary-example{margin:10px 0 0;max-width:210px}#glossaryGrid .glossary-example img,#glossaryGrid .glossary-example .port-art{height:94px;max-height:94px;object-fit:contain;margin:0}#glossaryGrid .glossary-example figcaption{font-size:.7rem;line-height:1.4}#glossaryGrid .glossary-example .image-zoom{width:100%}@media(max-width:620px){#types .type-example img{height:175px;max-height:175px}}
