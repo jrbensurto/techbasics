@@ -355,3 +355,29 @@ reduced.addEventListener('change',()=>{if(reduced.matches&&assembly.classList.co
 // Final accessibility refinements.
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||imageViewer.open)return;const open=[...document.querySelectorAll('.navgroup[open]')];if(open.length){open.forEach(d=>d.open=false);open[0].querySelector('summary')?.focus();}else if($('#links').classList.contains('open')){$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').focus();}});
 for(const id of ['count','glossaryCount','quizNotice','buildNotice']){const el=document.getElementById(id);if(el)el.setAttribute('aria-live','polite');}
+
+// Optional third-party video tutorials. Only an explicit button click creates a player.
+(()=>{
+ const panels=[...document.querySelectorAll('.tutorial-panel')];
+ const placeholders=new Map(panels.map(p=>[p,p.querySelector('.tutorial-stage').innerHTML]));
+ function unload(p,restoreFocus=false){const stage=p.querySelector('.tutorial-stage');if(!stage.classList.contains('is-loaded'))return;stage.replaceChildren();stage.classList.remove('is-loaded');stage.innerHTML=placeholders.get(p);p.querySelector('.tutorial-unload').hidden=true;if(restoreFocus)stage.querySelector('.tutorial-load')?.focus();}
+ for(const panel of panels){
+  panel.addEventListener('click',e=>{
+   const load=e.target.closest('.tutorial-load'),close=e.target.closest('.tutorial-unload');
+   if(close){unload(panel,true);return;}
+   if(!load)return;
+   const stage=panel.querySelector('.tutorial-stage'),id=stage.dataset.videoId;
+   if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
+   for(const other of panels)if(other!==panel)unload(other);
+   const url=new URL('https://www.youtube-nocookie.com/embed/'+id);
+   url.searchParams.set('autoplay','0');url.searchParams.set('playsinline','1');url.searchParams.set('rel','0');url.searchParams.set('start',String(Number(stage.dataset.start)||0));
+   if(stage.dataset.end)url.searchParams.set('end',stage.dataset.end);
+   const frame=document.createElement('iframe');frame.title=stage.dataset.videoTitle+' — YouTube tutorial';frame.src=url.href;frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+   stage.replaceChildren(frame);stage.classList.add('is-loaded');const unloadBtn=panel.querySelector('.tutorial-unload');unloadBtn.hidden=false;unloadBtn.focus();
+  });
+  panel.addEventListener('toggle',()=>{if(!panel.open)unload(panel);});
+ }
+ // Section navigation is internal; stop any hidden player to prevent background playback.
+ const stopHidden=()=>{for(const p of panels)if(p.closest('section')?.hidden)unload(p);};
+ new MutationObserver(stopHidden).observe(document.getElementById('pageLabel'),{childList:true,characterData:true,subtree:true});
+})();
