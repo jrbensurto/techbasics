@@ -33,7 +33,7 @@ jobs:
           cp index.html favicon.svg _site/
           touch _site/.nojekyll
           cp -r guides _site/
-          python3 source/configure_seo.py '${{ steps.pages.outputs.base_url }}' --root _site
+          python3 source/configure_seo.py 'https://jrbensurto.github.io/techbasics/' --root _site
 
       - uses: actions/upload-pages-artifact@v3
         with:
