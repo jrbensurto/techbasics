@@ -82,9 +82,11 @@ for i,m in enumerate(course):
   else:
    content='';
    for el in sec.find_all(['h3','h4','p','ul','ol','table']):
-    if el.find_parent(['table','ul','ol']) or not el.get_text(strip=True):continue
+    if el.find_parent(['table','ul','ol']) or el.find_parent('details',class_='tutorial-panel') or not el.get_text(strip=True):continue
     if el.name=='table':content+='<div class="table-scroll">'+str(el)+'</div>'
     else:content+=str(el)
+  if sec.find('details',class_='tutorial-panel') or k=='graphics':
+   content+=f'<article><h2>Supplementary video tutorial</h2><p>Watch the optional tutorial in the <a href="../index.html#{e("processors" if k=="graphics" else k)}">interactive lesson</a>. Internet access required.</p></article>'
   desc=f'{title}: a TechBasics computer hardware lesson in module {i+1}. {m["objectives"][0]}'
   body=f'<p class="eyebrow">Module {i+1} · {e(l["time"])}</p><h1>{e(seo[k][0])}</h1><p><a class="button" href="../index.html#{k}">Open interactive lesson →</a></p><h2>Learning objectives</h2><ul>'+''.join(f'<li>{e(x)}</li>' for x in m['objectives'])+f'</ul>{content}<article><h2>Worked example</h2><p>{e(m["example"])}</p></article><p><a href="index.html">All lessons</a> · <a href="../index.html#module-{i+1}">Module practice and knowledge check</a></p>'
   page(k+'.html',title,desc,body)
