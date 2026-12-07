@@ -8,7 +8,7 @@ style='''*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#172a42;
 (g/'guide.css').write_text(style)
 def page(name,title,desc,body):
  (g/name).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | TechBasics</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)} | TechBasics"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="article"><link rel="stylesheet" href="guide.css"><link rel="icon" href="../favicon.svg"></head><body><header><a href="../index.html">TechBasics</a> · <a href="index.html">Lesson library</a></header><main>{body}</main><footer><a href="../index.html#learning-path">Interactive learning roadmap</a> · TechBasics educational reference</footer></body></html>',encoding='utf-8')
-index='<h1>Computer hardware lesson library</h1><p>Read the TechBasics learning materials without JavaScript, or open the interactive course for demonstrations, quizzes, and progress tracking.</p>'
+index='<h1>Computer hardware lesson library</h1><p>Explore the lessons below, or open the interactive course for demonstrations, quizzes and progress tracking.</p>'
 for i,m in enumerate(course):
  index+=f'<article><p class="eyebrow">Module {i+1} · Level {m["level"]}</p><h2>{e(m["title"])}</h2><p>{e(m["example"])}</p><ul>'
  for l in m['lessons']:
