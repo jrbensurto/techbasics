@@ -49,7 +49,11 @@ for p in paths:
     t=t.replace('</head>',extra+ld(schema)+'</head>',1);p.write_text(t,encoding='utf-8')
     SubElement(SubElement(s,'{'+ns+'}url'),'{'+ns+'}loc').text=url
 ElementTree(s).write(root/'sitemap.xml',encoding='utf-8',xml_declaration=True)
-(root/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+primary+'sitemap.xml\n',encoding='utf-8')
+# Generate an alternative Google-supported plain-text sitemap from the same URL set.
+urls=[item.text for item in s.findall('{'+ns+'}url/{'+ns+'}loc')]
+assert len(urls)==len(paths) and len(set(urls))==len(urls), 'Sitemap URLs missing or duplicated'
+(root/'sitemap.txt').write_text('\n'.join(urls)+'\n',encoding='utf-8')
+(root/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+primary+'sitemap.xml\nSitemap: '+primary+'sitemap.txt\n',encoding='utf-8')
 # Avoid Cloudflare returning a successful homepage for missing URLs.
 (root/'404.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | TechBasics</title><meta name="robots" content="noindex"><style>body{font:18px/1.6 system-ui,sans-serif;background:#11253f;color:white;max-width:650px;margin:12vh auto;padding:24px}a{color:#93c5fd}</style></head><body><h1>Page not found</h1><p>This lesson may have moved. Return to TechBasics or browse the lesson library.</p><p><a href="https://techbasics.pages.dev/">TechBasics home</a> · <a href="https://techbasics.pages.dev/guides/">Lesson library</a></p></body></html>''',encoding='utf-8')
-print(f'Generated {len(paths)} canonical pages, sitemap, robots.txt and 404 for {base}. Primary site: {primary}')
+print(f'Generated {len(paths)} canonical pages, XML/text sitemaps, robots.txt and 404 for {base}. Primary site: {primary}')
