@@ -57,3 +57,7 @@ assert len(urls)==len(paths) and len(set(urls))==len(urls), 'Sitemap URLs missin
 # Avoid Cloudflare returning a successful homepage for missing URLs.
 (root/'404.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | TechBasics</title><meta name="robots" content="noindex"><style>body{font:18px/1.6 system-ui,sans-serif;background:#11253f;color:white;max-width:650px;margin:12vh auto;padding:24px}a{color:#93c5fd}</style></head><body><h1>Page not found</h1><p>This lesson may have moved. Return to TechBasics or browse the lesson library.</p><p><a href="https://techbasics.pages.dev/">TechBasics home</a> · <a href="https://techbasics.pages.dev/guides/">Lesson library</a></p></body></html>''',encoding='utf-8')
 print(f'Generated {len(paths)} canonical pages, XML/text sitemaps, robots.txt and 404 for {base}. Primary site: {primary}')
+
+# Publish IndexNow ownership key on the canonical host only.
+if cloudflare:
+    (root/'d8f722c5ea9948fca565856cf9abf07e.txt').write_text('d8f722c5ea9948fca565856cf9abf07e',encoding='utf-8')
